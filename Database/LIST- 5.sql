@@ -558,3 +558,89 @@ HAVING COUNT(Peca.cor) >= 1;
 --39
 SELECT Fornecedor.nome
 FROM Fornecedor
+LEFT JOIN Fornece ON Fornecedor.Fnum = Fornece.FNum
+WHERE Fornece.PNum = 2;
+
+
+--40
+SELECT DISTINCT Depositante.NomeCliente
+FROM Depositante
+UNION
+SELECT DISTINCT Devedor.NomeCliente
+FROM Devedor
+
+
+--41
+SELECT Depositante.NomeCliente
+FROM Depositante
+JOIN Devedor ON Depositante.NomeCliente = Devedor.NomeCliente;
+
+
+--42
+SELECT Depositante.NomeCliente
+FROM Depositante
+JOIN Devedor ON Depositante.NomeCliente != Devedor.NomeCliente
+
+
+--43
+SELECT Emp.ENome, Emp.End
+FROM Emp
+JOIN Dep ON Emp.DNum = Dep.DNum
+WHERE(Dep.Orcam) > 20000000;
+
+
+--44
+SELECT Emp.ENome
+FROM NroEmp
+WHERE Emp.Sal > (
+    SELECT Emp.Sal
+    FROM
+    WHERE .Enome = 'Joao da Silva'
+);
+
+
+--45
+SELECT Emp.nome
+FROM Emp
+WHERE Emp.Sal = (
+    SELECT MAX(Emp.Sal)
+    FROM Emp
+);
+
+
+--46
+SELECT Fornecedor.FNome
+FROM Fornecedor
+WHERE EXISTS(
+    SELECT 1
+    FROM Fornece
+    JOIN Peca ON Fornece.PNum = Peca.PNum
+    WHERE Peca.cor = 'Azul'
+    AND Fornece.FNum = Fornecedor.FNum
+) AND EXISTS(
+    SELECT 1
+    FROM Fornece
+    JOIN Peca ON Fornece.PNum = Peca.PNum
+    WHERE Peca.cor = 'Vermelho'
+    AND Fornece.FNum = Fornecedor.FNum
+);
+
+
+--47
+SELECT Fornecedor.FNome
+FROM Fornecedor
+WHERE NOT EXISTS (
+    SELECT *
+    FROM Peca
+    WHERE NOT EXISTS (
+        SELECT *
+        FROM Fornece
+        WHERE Fornece.FNum = Fornecedor.FNum
+        AND Fornece.PNum = Peca.PNum
+    )
+);
+
+
+--48
+SELECT Fornecedor.FNome
+FROM Fornecedor
